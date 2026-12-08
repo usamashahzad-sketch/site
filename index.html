@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Usama Shahzad — AI and Machine Learning Developer, Generative AI enthusiast, and Full-Stack Web Developer.">
+<meta name="theme-color" content="#090909">
+<title>Usama Shahzad — AI & Software Developer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--bg:#090909;
+--panel:rgba(255,255,255,.045);
+--line:rgba(255,255,255,.12);
+--muted:#969696;
+--text:#f4f4f4;
+--max:1160px;
+--radius:22px;
+}
+
+* {box-sizing:border-box}
+
+html {
+scroll-behavior:smooth;
+scroll-padding-top:90px;
+}
+
+body {
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Manrope,system-ui,sans-serif;
+line-height:1.65;
+overflow-x:hidden;
+}
+
+body:before {
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-2;
+background:
+radial-gradient(ellipse at 15% 8%,rgba(255,255,255,.075),transparent 34%),
+radial-gradient(ellipse at 85% 38%,rgba(255,255,255,.045),transparent 32%),
+linear-gradient(135deg,#090909,#111 55%,#080808);
+}
+
+a {color:inherit;text-decoration:none}
+button,input,textarea {font:inherit}
+
+.wrap {
+width:min(var(--max),calc(100% - 44px));
+margin:auto;
+}
+
+.mono {
+font-family:"DM Mono",monospace;
+letter-spacing:.04em;
+text-transform:uppercase;
+font-size:.72rem;
+color:var(--muted);
+}
+
+/* NAVIGATION */
+
+.nav {
+position:fixed;
+z-index:20;
+top:14px;
+left:50%;
+transform:translateX(-50%);
+width:min(1200px,calc(100% - 28px));
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:12px 16px;
+border:1px solid var(--line);
+border-radius:18px;
+background:rgba(12,12,12,.72);
+backdrop-filter:blur(22px);
+box-shadow:0 12px 45px #0007;
+}
+
+.brand {
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:800;
+letter-spacing:-.04em;
+}
+
+.brandmark {
+width:34px;
+height:34px;
+display:grid;
+place-items:center;
+border:1px solid #777;
+border-radius:10px;
+font-size:.8rem;
+background:linear-gradient(145deg,#333,#111);
+}
+
+.navlinks {
+display:flex;
+gap:24px;
+align-items:center;
+}
+
+.navlinks a {
+font-size:.78rem;
+color:#bdbdbd;
+transition:.2s;
+}
+
+.navlinks a:hover {color:white}
+
+.nav-cta {
+padding:9px 14px;
+border:1px solid #777;
+border-radius:11px;
+color:white!important;
+background:#ffffff0c;
+}
+
+.menu {
+display:none;
+background:none;
+color:white;
+border:1px solid var(--line);
+border-radius:10px;
+padding:7px 10px;
+}
+
+/* HERO */
+
+.hero {
+min-height:760px;
+padding:190px 0 110px;
+display:grid;
+grid-template-columns:1.25fr .75fr;
+gap:50px;
+align-items:center;
+}
+
+.avail {
+display:inline-flex;
+gap:9px;
+align-items:center;
+border:1px solid var(--line);
+border-radius:30px;
+padding:8px 13px;
+background:var(--panel);
+color:#ddd;
+font-size:.75rem;
+}
+
+.dot {
+width:7px;
+height:7px;
+background:#d8d8d8;
+border-radius:50%;
+box-shadow:0 0 12px #fff;
+}
+
+h1 {
+font-size:clamp(3.4rem,7vw,6.8rem);
+line-height:.99;
+letter-spacing:-.085em;
+margin:28px 0 22px;
+font-weight:800;
+max-width:780px;
+}
+
+h1 span {color:#777}
+
+.lead {
+font-size:1.08rem;
+max-width:620px;
+color:#aaa;
+line-height:1.8;
+}
+
+.actions {
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin-top:32px;
+}
+
+.btn {
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:13px 18px;
+border-radius:12px;
+border:1px solid var(--line);
+font-size:.85rem;
+font-weight:700;
+transition:.25s;
+cursor:pointer;
+}
+
+.btn.primary {
+background:#f1f1f1;
+color:#111;
+border-color:#f1f1f1;
+}
+
+.btn.secondary {
+background:#ffffff08;
+color:#eee;
+}
+
+.btn:hover {
+transform:translateY(-3px);
+box-shadow:0 12px 30px #0008;
+}
+
+.hero-card {
+position:relative;
+min-height:410px;
+border:1px solid #ffffff20;
+border-radius:28px;
+background:linear-gradient(145deg,#ffffff12,#ffffff03);
+backdrop-filter:blur(18px);
+padding:28px;
+overflow:hidden;
+box-shadow:inset 0 1px #ffffff18,0 30px 80px #0008;
+}
+
+.hero-card:before {
+content:"";
+position:absolute;
+width:290px;
+height:290px;
+border:1px solid #ffffff22;
+border-radius:50%;
+right:-75px;
+top:10px;
+box-shadow:0 0 0 28px #ffffff06,0 0 0 58px #ffffff04;
+}
+
+.orbit {
+position:absolute;
+width:180px;
+height:180px;
+border:1px dashed #ffffff30;
+border-radius:50%;
+right:15px;
+top:62px;
+animation:spin 35s linear infinite;
+}
+
+.orbit:after {
+content:"";
+position:absolute;
+width:9px;
+height:9px;
+background:#eee;
+border-radius:50%;
+top:18px;
+left:24px;
+box-shadow:0 0 22px white;
+}
+
+@keyframes spin {to {transform:rotate(360deg)}}
+
+.codebox {
+position:absolute;
+left:25px;
+right:25px;
+bottom:25px;
+border:1px solid #ffffff1c;
+background:#080808a8;
+border-radius:16px;
+padding:18px;
+font:.76rem/1.9 "DM Mono",monospace;
+color:#aaa;
+}
+
+.codebox b {color:#eee;font-weight:500}
+.codebox .dim {color:#666}
+.card-index {position:relative;z-index:1;font-size:.7rem;color:#777;font-family:"DM Mono",monospace}
+
+/* SECTIONS */
+
+.section {
+padding:105px 0;
+border-top:1px solid #ffffff12;
+}
+
+.section-head {
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:30px;
+margin-bottom:42px;
+}
+
+.eyebrow {
+color:#888;
+font:.72rem "DM Mono",monospace;
+letter-spacing:.1em;
+text-transform:uppercase;
+}
+
+h2 {
+font-size:clamp(2.1rem,4vw,3.6rem);
+letter-spacing:-.07em;
+line-height:1.08;
+margin:12px 0 0;
+}
+
+.section-intro {
+color:#999;
+max-width:430px;
+font-size:.92rem;
+}
+
+.glass {
+background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+border:1px solid var(--line);
+backdrop-filter:blur(16px);
+box-shadow:inset 0 1px #ffffff0c,0 18px 50px #0004;
+border-radius:var(--radius);
+}
+
+/* ABOUT */
+
+.about-grid {
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:18px;
+}
+
+.about-copy {padding:32px}
+.about-copy p {color:#aaa;margin:0 0 17px}
+.about-copy strong {color:#eee}
+
+.facts {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.fact {padding:22px}
+.fact strong {display:block;font-size:1.55rem;letter-spacing:-.05em}
+.fact span {font-size:.76rem;color:#888}
+
+.stats {
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:12px;
+margin-top:18px;
+}
+
+.stat {padding:23px}
+.stat strong {font-size:2rem;letter-spacing:-.07em;display:block}
+.stat span {font-size:.75rem;color:#888}
+
+/* SKILLS */
+
+.skills-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+.skill-card {padding:24px}
+.skill-card h3 {font-size:1rem;margin:0 0 16px}
+
+.tags {
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.tag {
+font-size:.72rem;
+color:#c5c5c5;
+padding:7px 10px;
+border:1px solid #ffffff17;
+border-radius:8px;
+background:#ffffff06;
+}
+
+/* PROJECTS */
+
+.project-grid {
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.project {
+padding:25px;
+position:relative;
+transition:.25s;
+cursor:pointer;
+min-height:250px;
+}
+
+.project:hover {
+transform:translateY(-5px);
+background:linear-gradient(145deg,#ffffff12,#ffffff04);
+border-color:#ffffff35;
+}
+
+.project-top {
+display:flex;
+justify-content:space-between;
+gap:15px;
+align-items:center;
+}
+
+.project-no {font:.7rem "DM Mono",monospace;color:#777}
+
+.project-type {
+font-size:.67rem;
+color:#aaa;
+border:1px solid #ffffff1a;
+padding:5px 8px;
+border-radius:20px;
+}
+
+.project h3 {font-size:1.25rem;letter-spacing:-.04em;margin:24px 0 10px}
+.project p {font-size:.84rem;color:#999;margin:0 0 20px}
+
+.project-foot {
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+}
+
+.project-foot .tags {gap:5px}
+.project-foot .tag {font-size:.65rem;padding:5px 7px}
+.arrow {font-size:1.2rem;color:#ddd}
+
+.status {
+font:.65rem "DM Mono",monospace;
+color:#ddd;
+border:1px solid #777;
+padding:5px 8px;
+border-radius:20px;
+}
+
+/* EXPERIENCE */
+
+.experience-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.experience {padding:28px}
+.experience h3 {font-size:1.1rem;margin:8px 0}
+.experience p {color:#999;font-size:.85rem}
+.experience ul {padding-left:18px;color:#aaa;font-size:.82rem}
+.experience li {margin:7px 0}
+
+/* ACHIEVEMENTS */
+
+.feature {
+padding:34px;
+display:grid;
+grid-template-columns:1fr auto;
+gap:25px;
+align-items:center;
+position:relative;
+overflow:hidden;
+}
+
+.feature:after {
+content:"02";
+position:absolute;
+right:25px;
+bottom:-55px;
+font-size:12rem;
+font-weight:800;
+letter-spacing:-.1em;
+color:#ffffff06;
+pointer-events:none;
+}
+
+.feature h3 {font-size:1.8rem;letter-spacing:-.06em;margin:10px 0}
+.feature p {color:#aaa;max-width:700px}
+
+.award {
+font-size:3.4rem;
+font-weight:800;
+letter-spacing:-.1em;
+border:1px solid #ffffff2b;
+border-radius:20px;
+padding:20px 25px;
+background:#ffffff08;
+}
+
+/* CERTIFICATES */
+
+.cert-grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:13px;
+}
+
+.cert-grid.two {
+grid-template-columns:repeat(2,1fr);
+}
+
+.cert {
+padding:22px;
+display:block;
+text-decoration:none;
+cursor:pointer;
+transition:.3s ease;
+}
+
+.cert:hover {
+transform:translateY(-7px);
+border-color:rgba(255,255,255,.5);
+background:rgba(255,255,255,.09);
+}
+
+.cert .mono {font-size:.65rem}
+.cert h3 {font-size:.95rem;line-height:1.5;margin:15px 0 5px}
+.cert p {font-size:.78rem;color:#888;margin:0}
+
+.cert-link {
+display:inline-block;
+margin-top:16px;
+font-size:.75rem;
+color:#fff;
+border-bottom:1px solid #888;
+padding-bottom:3px;
+}
+
+/* EDUCATION */
+
+.edu {
+padding:28px;
+display:flex;
+justify-content:space-between;
+gap:20px;
+align-items:center;
+}
+
+.edu h3 {margin:5px 0;font-size:1.2rem}
+.edu p {margin:0;color:#999;font-size:.84rem}
+
+/* CONTACT */
+
+.contact-grid {
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:18px;
+}
+
+.contact-info,.contact-form {padding:28px}
+.contact-info h3 {font-size:1.5rem;letter-spacing:-.05em}
+.contact-info p {color:#999;font-size:.88rem}
+
+.contact-line {
+padding:15px 0;
+border-top:1px solid #ffffff14;
+color:#bbb;
+font-size:.85rem;
+}
+
+.contact-line span {
+display:block;
+color:#777;
+font-size:.68rem;
+text-transform:uppercase;
+font-family:"DM Mono",monospace;
+margin-bottom:4px;
+}
+
+.contact-line a:hover {
+color:white;
+text-decoration:underline;
+}
+
+form label {
+display:block;
+color:#aaa;
+font-size:.75rem;
+margin:0 0 7px;
+}
+
+form input,form textarea {
+width:100%;
+background:#ffffff08;
+border:1px solid #ffffff20;
+border-radius:10px;
+padding:12px 13px;
+color:white;
+outline:none;
+margin-bottom:16px;
+}
+
+form input:focus,form textarea:focus {border-color:#aaa}
+form textarea {min-height:120px;resize:vertical}
+
+/* FOOTER */
+
+footer {
+padding:30px 0 45px;
+border-top:1px solid #ffffff12;
+color:#777;
+font-size:.75rem;
+}
+
+.footer-inner {
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+opacity:0;
+transform:translateY(22px);
+transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+opacity:1;
+transform:none;
+}
+
+/* PROJECT MODAL */
+
+.modal {
+position:fixed;
+inset:0;
+z-index:50;
+background:#000b;
+display:none;
+place-items:center;
+padding:20px;
+}
+
+.modal.open {display:grid}
+
+.modal-box {
+width:min(650px,100%);
+padding:30px;
+max-height:85vh;
+overflow:auto;
+position:relative;
+}
+
+.close {
+position:absolute;
+right:18px;
+top:15px;
+background:#ffffff12;
+border:1px solid var(--line);
+color:white;
+border-radius:8px;
+padding:6px 10px;
+cursor:pointer;
+}
+
+.modal-box h3 {font-size:1.8rem;letter-spacing:-.06em;margin:10px 0}
+.modal-box p,.modal-box li {color:#aaa;font-size:.9rem}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+.hero {grid-template-columns:1fr;padding-top:160px}
+.hero-card {min-height:340px}
+.skills-grid {grid-template-columns:repeat(2,1fr)}
+.about-grid,.contact-grid {grid-template-columns:1fr}
+.stats {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px) {
+.wrap {width:min(100% - 30px,var(--max))}
+.nav {top:8px}
+.menu {display:block}
+
+.navlinks {
+display:none;
+position:absolute;
+top:60px;
+left:0;
+right:0;
+flex-direction:column;
+align-items:stretch;
+gap:0;
+padding:10px;
+background:#111;
+border:1px solid var(--line);
+border-radius:14px;
+}
+
+.navlinks.open {display:flex}
+.navlinks a {padding:12px}
+.nav-cta {margin-top:5px}
+
+.hero {
+min-height:auto;
+padding:140px 0 75px;
+gap:35px;
+}
+
+h1 {font-size:clamp(3rem,16vw,5rem)}
+.lead {font-size:.95rem}
+.hero-card {min-height:300px}
+
+.section {padding:75px 0}
+.section-head {display:block}
+.section-intro {margin-top:18px}
+.about-copy {padding:23px}
+.facts {grid-template-columns:1fr 1fr}
+
+.skills-grid,.project-grid,.experience-grid,.cert-grid,.cert-grid.two {
+grid-template-columns:1fr;
+}
+
+.project {min-height:0}
+.feature {grid-template-columns:1fr}
+.award {justify-self:start}
+
+.edu {
+align-items:flex-start;
+flex-direction:column;
+}
+
+.stats {gap:9px}
+.stat {padding:17px}
+.stat strong {font-size:1.6rem}
+
+.contact-info,.contact-form {padding:22px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+*,*:before,*:after {
+scroll-behavior:auto!important;
+animation:none!important;
+transition:none!important;
+}
+.reveal {opacity:1;transform:none}
+}
+
+/* CERTIFICATE VIEWER */
+.lightbox{position:fixed;inset:0;z-index:100;background:#000d;display:none;place-items:center;padding:20px}
+.lightbox.open{display:grid}
+.lb-box{position:relative;width:min(1100px,100%);max-height:94vh;display:flex;flex-direction:column;gap:12px;align-items:center}
+.lb-box img{max-width:100%;max-height:78vh;border-radius:14px;border:1px solid #ffffff30;box-shadow:0 30px 90px #000}
+.lb-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.lb-title{color:#ddd;font-size:.85rem}
+.lb-btn{background:#ffffff12;border:1px solid var(--line);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:.8rem}
+.lb-btn:hover{background:#ffffff22}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+<a class="brand" href="#home">
+<span class="brandmark">US</span>
+<span>USAMA SHAHZAD</span>
+</a>
+
+<button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+<div class="navlinks" id="navlinks">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#experience">Experience</a>
+<a href="#achievements">Achievements</a>
+<a href="#contact" class="nav-cta">Let's connect ↗</a>
+</div>
+</nav>
+
+<main>
+
+<section class="hero wrap" id="home">
+<div class="reveal">
+<div class="avail"><span class="dot"></span> Open to Internship Opportunities</div>
+
+<div class="mono" style="margin-top:28px">AI · Machine Learning · Software Development</div>
+
+<h1>Building intelligent systems<span>.</span><br>Creating what's next<span>.</span></h1>
+
+<p class="lead">
+I'm Usama Shahzad — an Artificial Intelligence student exploring the intersection of machine learning, Generative AI, and full-stack software development. I turn ideas into practical, working applications.
+</p>
+
+<div class="actions">
+<a class="btn primary" href="#projects">Explore projects ↘</a>
+<a class="btn secondary" href="#contact">Get in touch ↗</a>
+</div>
+</div>
+
+<div class="hero-card glass reveal">
+<div class="card-index">PORTFOLIO / 2026</div>
+<div class="orbit"></div>
+
+<div style="position:absolute;right:30px;top:90px;text-align:right">
+<div class="mono">Curiosity → Code</div>
+<div style="font-size:2.5rem;font-weight:800;letter-spacing:-.09em">AI<span style="color:#777">/</span>DEV</div>
+</div>
+
+<div class="codebox">
+<div><span class="dim">01</span> <b>const</b> mindset = "build";</div>
+<div><span class="dim">02</span> <b>const</b> focus = ["AI", "ML", "Web"];</div>
+<div><span class="dim">03</span> <b>while</b> (learning) {</div>
+<div>　ship(ideas);</div>
+<div>}</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="about">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">01 / About</div>
+<h2>Curious by nature.<br>Builder by practice.</h2>
+</div>
+<p class="section-intro">A developing engineer focused on practical implementation, continuous learning, and building useful technology.</p>
+</div>
+
+<div class="about-grid">
+<div class="about-copy glass reveal">
+<p>I'm a <strong>BS Artificial Intelligence student at SZABIST University</strong> with hands-on project experience across machine learning, deep learning, Generative AI, and web development.</p>
+<p>I've developed classification systems, a CNN-based image analysis prototype, RAG-powered research workflows, and collaborative multi-agent systems, including an agentic AI medical report analyzer built for ZAB E-Fest'26. Alongside AI, I've built and deployed approximately <strong>8–10 websites</strong> for different business use cases, with integrations such as chatbots, WhatsApp messaging, and email notifications across the portfolio.</p>
+<p>I enjoy taking a problem from concept to implementation — whether that means training a model, connecting an API, automating a workflow, or building a responsive web experience. I'm currently looking for an internship where I can contribute, learn from experienced engineers, and grow through real product work.</p>
+</div>
+
+<div class="facts reveal">
+<div class="fact glass"><strong>BS AI</strong><span>Degree program</span></div>
+<div class="fact glass"><strong>06</strong><span>Current semester</span></div>
+<div class="fact glass"><strong>8–10</strong><span>Websites built / deployed</span></div>
+<div class="fact glass"><strong>RAG + Agents</strong><span>Generative AI focus</span></div>
+</div>
+</div>
+
+<div class="stats reveal">
+<div class="stat glass"><strong>8–10</strong><span>Websites built & deployed</span></div>
+<div class="stat glass"><strong>20</strong><span>ML models in current project</span></div>
+<div class="stat glass"><strong>2nd</strong><span>NASA App Hackathon position</span></div>
+<div class="stat glass"><strong>05</strong><span>Certificates earned</span></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="skills">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">02 / Technical toolkit</div>
+<h2>Skills & technologies.</h2>
+</div>
+<p class="section-intro">A growing toolkit across software engineering, data-driven systems, and AI application development.</p>
+</div>
+
+<div class="skills-grid">
+<div class="skill-card glass reveal"><h3>Programming & Web</h3><div class="tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">React.js</span><span class="tag">Node.js</span></div></div>
+
+<div class="skill-card glass reveal"><h3>AI & Machine Learning</h3><div class="tags"><span class="tag">Supervised Learning</span><span class="tag">Unsupervised Learning</span><span class="tag">Logistic Regression</span><span class="tag">Classification</span><span class="tag">Predictive Modeling</span><span class="tag">Model Evaluation</span></div></div>
+
+<div class="skill-card glass reveal"><h3>Deep Learning & Computer Vision</h3><div class="tags"><span class="tag">Deep Learning</span><span class="tag">CNN</span><span class="tag">Image Classification</span><span class="tag">Image Processing</span><span class="tag">Computer Vision</span><span class="tag">Medical Image Analysis</span></div></div>
+
+<div class="skill-card glass reveal"><h3>Generative AI & LLMs</h3><div class="tags"><span class="tag">Generative AI</span><span class="tag">Prompt Engineering</span><span class="tag">OpenAI API</span><span class="tag">RAG</span><span class="tag">AI Agents</span><span class="tag">Agentic AI</span><span class="tag">Multi-Agent Systems</span></div></div>
+
+<div class="skill-card glass reveal"><h3>Databases & Automation</h3><div class="tags"><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Supabase</span><span class="tag">n8n</span><span class="tag">API Integration</span><span class="tag">WhatsApp Integration</span><span class="tag">Email Automation</span></div></div>
+
+<div class="skill-card glass reveal"><h3>Tools & Core CS</h3><div class="tags"><span class="tag">Cursor</span><span class="tag">Claude</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Data Structures</span><span class="tag">Dijkstra's Algorithm</span><span class="tag">Graph Theory</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="projects">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">03 / Selected work</div>
+<h2>Projects that turn<br>concepts into systems.</h2>
+</div>
+<p class="section-intro">Academic and independent technical work across AI, machine learning, algorithms, automation, and software development. Select a project for more detail.</p>
+</div>
+
+<div class="project-grid">
+
+<article class="project glass reveal" data-project="hospital">
+<div class="project-top"><span class="project-no">PROJECT / 01</span><span class="project-type">Software Development · OOP</span></div>
+<h3>Hospital Management System</h3>
+<p>A GUI-based hospital management application developed in two implementations, exploring programming fundamentals and object-oriented design.</p>
+<div class="project-foot"><div class="tags"><span class="tag">GUI</span><span class="tag">OOP</span><span class="tag">Encapsulation</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="fraud">
+<div class="project-top"><span class="project-no">PROJECT / 02</span><span class="project-type">Machine Learning</span></div>
+<h3>Banking Fraud Detection</h3>
+<p>A Logistic Regression binary classification system designed to identify potentially fraudulent and non-fraudulent banking records.</p>
+<div class="project-foot"><div class="tags"><span class="tag">Python</span><span class="tag">Logistic Regression</span><span class="tag">Classification</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="spam">
+<div class="project-top"><span class="project-no">PROJECT / 03</span><span class="project-type">ML · NLP</span></div>
+<h3>Email Spam Detection</h3>
+<p>An email classification system that processes text and predicts whether a message is spam or legitimate.</p>
+<div class="project-foot"><div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Text Processing</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="brain">
+<div class="project-top"><span class="project-no">PROJECT / 04</span><span class="project-type">Deep Learning · CV</span></div>
+<h3>Brain Tumor Detection Using CNN</h3>
+<p>An academic image-analysis prototype that accepts medical images and uses a trained CNN to identify potential tumor patterns.</p>
+<div class="project-foot"><div class="tags"><span class="tag">CNN</span><span class="tag">Image Classification</span><span class="tag">Python</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="agents">
+<div class="project-top"><span class="project-no">PROJECT / 05</span><span class="project-type">Generative AI · Agents</span></div>
+<h3>Multi-Agent Generative AI System</h3>
+<p>A two-agent workflow where one agent processes a task and passes its output and context to a second agent for continuation.</p>
+<div class="project-foot"><div class="tags"><span class="tag">AI Agents</span><span class="tag">Task Delegation</span><span class="tag">GenAI</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="arena">
+<div class="project-top"><span class="project-no">PROJECT / 06</span><span class="status">IN DEVELOPMENT</span></div>
+<h3>Machine Learning Model Arena</h3>
+<p>A model comparison project using a hospital-related dataset, implementing and evaluating 20 supervised and unsupervised approaches.</p>
+<div class="project-foot"><div class="tags"><span class="tag">20 Models</span><span class="tag">F1-score</span><span class="tag">Evaluation</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="dijkstra">
+<div class="project-top"><span class="project-no">PROJECT / 07</span><span class="project-type">Algorithms · Graph Theory</span></div>
+<h3>Shortest Path Finder</h3>
+<p>A graph-based route-finding application that applies Dijkstra's algorithm to calculate an efficient path between locations.</p>
+<div class="project-foot"><div class="tags"><span class="tag">Dijkstra</span><span class="tag">Graph Theory</span><span class="tag">Optimization</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="web">
+<div class="project-top"><span class="project-no">PROJECT / 08</span><span class="project-type">Full-Stack Web Development</span></div>
+<h3>Business Website Portfolio</h3>
+<p>Approximately 8–10 websites across bakery, e-commerce, beauty, business, and service categories, built and deployed for varied use cases.</p>
+<div class="project-foot"><div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Integrations</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="n8n">
+<div class="project-top"><span class="project-no">PROJECT / 09</span><span class="project-type">Workflow Automation</span></div>
+<h3>Instagram Automation with n8n</h3>
+<p>An automation workflow connecting services and automating Instagram-related tasks through API-based workflow orchestration.</p>
+<div class="project-foot"><div class="tags"><span class="tag">n8n</span><span class="tag">APIs</span><span class="tag">Automation</span></div><span class="arrow">↗</span></div>
+</article>
+
+<article class="project glass reveal" data-project="datavaults">
+<div class="project-top"><span class="project-no">PROJECT / 10</span><span class="project-type">Agentic AI · Healthcare</span></div>
+<h3>Data Vaults: Medical Report Analysis</h3>
+<p>An agentic AI system where users submit 1–2 years of medical reports (PPT or CSV) and two AI agents analyze health trends and suggest lifestyle changes.</p>
+<div class="project-foot"><div class="tags"><span class="tag">Agentic AI</span><span class="tag">Healthcare</span><span class="tag">Multi-Agent</span></div><span class="arrow">↗</span></div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="experience">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">04 / Practical experience</div>
+<h2>Learning through<br>hands-on building.</h2>
+</div>
+<p class="section-intro">The profile documents project-based and independent technical work rather than formal employment history.</p>
+</div>
+
+<div class="experience-grid">
+<div class="experience glass reveal">
+<div class="eyebrow">01 / Web delivery</div>
+<h3>Website Development & Deployment</h3>
+<p>Built and deployed approximately 8–10 websites for different business categories using AI-assisted development workflows.</p>
+<ul>
+<li>Responsive business and service websites</li>
+<li>E-commerce product, cart, and order workflows</li>
+<li>Chatbot, email, WhatsApp, and API integrations across projects</li>
+<li>Worked with Cursor, Claude, React, HTML, CSS, JavaScript, and Node.js</li>
+</ul>
+</div>
+
+<div class="experience glass reveal">
+<div class="eyebrow">02 / AI engineering</div>
+<h3>AI, ML & Generative AI Projects</h3>
+<p>Implemented practical machine learning and AI concepts through academic and independent project work.</p>
+<ul>
+<li>Classification and predictive modelling systems</li>
+<li>CNN-based image classification prototype</li>
+<li>RAG-based research analysis and multi-agent workflows</li>
+<li>Agentic AI medical report analysis system (Data Vaults, ZAB E-Fest'26)</li>
+<li>Model evaluation using accuracy, precision, F1-score, and confusion matrix</li>
+</ul>
+</div>
+
+<div class="experience glass reveal">
+<div class="eyebrow">03 / Automation</div>
+<h3>Workflow & API Integration</h3>
+<p>Explored workflow automation by connecting services and automating repeatable tasks.</p>
+<ul>
+<li>Instagram automation workflow using n8n</li>
+<li>OpenAI API integration exposure</li>
+<li>WhatsApp and email integration across website work</li>
+</ul>
+</div>
+
+<div class="experience glass reveal">
+<div class="eyebrow">04 / Engineering mindset</div>
+<h3>Problem Solving & Algorithms</h3>
+<p>Applied core computer science concepts to build practical solutions.</p>
+<ul>
+<li>Shortest-path calculation with Dijkstra's algorithm</li>
+<li>Object-oriented programming and GUI application development</li>
+<li>Graph theory, data structures, and algorithmic reasoning</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="achievements">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">05 / Recognition</div>
+<h2>Milestones & credentials.</h2>
+</div>
+<p class="section-intro">A highlight of research-oriented problem solving, competition participation, and continued learning. Click any certificate to open it.</p>
+</div>
+
+<div class="feature glass reveal">
+<div>
+<div class="eyebrow">NASA App Hackathon · AI Research Analysis</div>
+<h3>AI-Based Space Fire Research Analysis System</h3>
+<p>Secured second position with an AI-powered research analysis solution focused on identifying potential causes of fire in space environments. Developed a Retrieval-Augmented Generation (RAG) pipeline to process NASA-provided research papers, retrieve relevant information, and support analysis of research findings using machine learning and deep learning concepts.</p>
+<div class="tags">
+<span class="tag">2nd Position</span>
+<span class="tag">RAG</span>
+<span class="tag">Python</span>
+<span class="tag">Generative AI</span>
+<span class="tag">Information Retrieval</span>
+</div>
+<a class="cert-link" href="#" data-cert="nasa">View NASA Certificate ↗</a>
+</div>
+<div class="award">02<span style="font-size:1rem;color:#777"> / PLACE</span></div>
+</div>
+
+<div style="margin:42px 0 18px" class="eyebrow reveal">Event Certificates / 02</div>
+
+<div class="cert-grid two">
+
+<a class="cert glass reveal"
+href="#" data-cert="nasa">
+
+<div class="mono">CERTIFICATE / NASA</div>
+<h3>NASA Space Apps Challenge 2026: Galactic Problem Solver</h3>
+<p>NASA Space Apps Challenge · November 14–15, 2026</p>
+<span class="cert-link">View Certificate ↗</span>
+</a>
+
+<a class="cert glass reveal"
+href="#" data-cert="zab">
+
+<div class="mono">CERTIFICATE / ZAB E-FEST</div>
+<h3>Data Vaults: ZAB E-Fest'26</h3>
+<p>SZABIST University · June 8–9, 2026</p>
+<span class="cert-link">View Certificate ↗</span>
+</a>
+
+</div>
+
+<div style="margin:42px 0 18px" class="eyebrow reveal">DataCamp Certifications / 03</div>
+
+<!-- CLICKABLE CERTIFICATES -->
+<div class="cert-grid">
+
+<a class="cert glass reveal"
+href="#" data-cert="dc1">
+
+<div class="mono">CERTIFICATE / 01</div>
+<h3>Developing AI Systems with the OpenAI API</h3>
+<p>DataCamp · Jun 18, 2025 · 3 hrs</p>
+<span class="cert-link">View Certificate ↗</span>
+</a>
+
+<a class="cert glass reveal"
+href="#" data-cert="dc2">
+
+<div class="mono">CERTIFICATE / 02</div>
+<h3>Working with the OpenAI API</h3>
+<p>DataCamp · Jun 09, 2025 · 3 hrs</p>
+<span class="cert-link">View Certificate ↗</span>
+</a>
+
+<a class="cert glass reveal"
+href="#" data-cert="dc3">
+
+<div class="mono">CERTIFICATE / 03</div>
+<h3>Understanding Prompt Engineering</h3>
+<p>DataCamp · Jun 04, 2025 · 1 hr</p>
+<span class="cert-link">View Certificate ↗</span>
+</a>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="education">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">06 / Education</div>
+<h2>Academic foundation.</h2>
+</div>
+</div>
+
+<div class="edu glass reveal">
+<div>
+<div class="mono">Current · 6th Semester</div>
+<h3>BS Artificial Intelligence</h3>
+<p>SZABIST University</p>
+</div>
+
+<div style="text-align:right">
+<div class="mono">Previous education</div>
+<h3 style="font-size:1rem">Intermediate</h3>
+<p>Pakistan Navy Cadet College Ormara</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">07 / Contact</div>
+<h2>Let's build something<br>meaningful.</h2>
+</div>
+<p class="section-intro">Open to AI, machine learning, software development, and full-stack internship opportunities.</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="contact-info glass reveal">
+<h3>Have an opportunity?</h3>
+<p>I'd be glad to connect, discuss a project, or learn more about your engineering team.</p>
+
+<div class="contact-line">
+<span>Email</span>
+<a href="mailto:cadetusamashahzad">cadetusamashahzad</a>
+</div>
+
+<div class="contact-line">
+<span>Phone</span>
+<a href="tel:+923343056318">+92 334 3056318</a>
+</div>
+
+<div class="contact-line">
+<span>GitHub</span>
+<a href="https://github.com/usamashahzad-sketch" target="_blank" rel="noopener noreferrer">github.com/usamashahzad-sketch ↗</a>
+</div>
+</div>
+
+<div class="contact-form glass reveal">
+<form id="contactForm">
+<label for="name">Your name</label>
+<input id="name" name="name" required placeholder="Name">
+
+<label for="email">Your email</label>
+<input id="email" name="email" type="email" required placeholder="you@example.com">
+
+<label for="message">Message</label>
+<textarea id="message" name="message" required placeholder="Tell me about the opportunity..."></textarea>
+
+<button class="btn primary" type="submit">Prepare email ↗</button>
+</form>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap footer-inner">
+<span>AI · ML · Generative AI · Software Development</span>
+<a href="#home">Back to top ↑</a>
+</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-box glass">
+<button class="close" id="closeModal" aria-label="Close project details">✕</button>
+<div class="eyebrow" id="modalEyebrow">PROJECT DETAILS</div>
+<h3 id="modalTitle"></h3>
+<p id="modalDesc"></p>
+<div class="tags" id="modalTags"></div>
+<p id="modalExtra"></p>
+</div>
+</div>
+
+<script>
+const projectInfo = {
+hospital:[
+"Software Development · GUI · OOP",
+"Hospital Management System",
+"Developed two GUI-based implementations of a hospital management application. One implementation focused on fundamental programming concepts, while the other applied object-oriented programming principles.",
+"GUI · Classes & Objects · Encapsulation · Inheritance",
+"The work demonstrates application logic and the use of OOP concepts in a practical management scenario."
+],
+
+fraud:[
+"Artificial Intelligence · Machine Learning",
+"Banking Fraud Detection System",
+"A machine learning-based binary classification system using Logistic Regression to predict whether a banking record is fraudulent or non-fraudulent.",
+"Python · Logistic Regression · Data Preprocessing · Predictive Modeling",
+"The profile describes the model approach but does not provide dataset size or performance metrics."
+],
+
+spam:[
+"Machine Learning · Natural Language Processing",
+"Email Spam Detection System",
+"An email classification application that processes email text and predicts whether a message should be classified as spam or legitimate.",
+"Python · Text Processing · Classification",
+"The project applies machine learning concepts to a practical text-classification problem."
+],
+
+brain:[
+"Deep Learning · Computer Vision",
+"Brain Tumor Detection Using CNN",
+"An academic image-analysis prototype in which users upload medical images and a trained Convolutional Neural Network identifies potential tumor patterns.",
+"Python · CNN · Image Classification · Image Processing",
+"This is an academic prototype, not a clinically validated diagnostic tool."
+],
+
+agents:[
+"Generative AI · Multi-Agent Systems",
+"Multi-Agent Generative AI System",
+"A collaborative system with two AI agents. The first receives and processes a task, then passes its output and relevant context to a second agent to continue the workflow.",
+"Generative AI · AI Agents · Task Delegation · Workflow Automation",
+"The project explores agent collaboration and context hand-off between specialized steps."
+],
+
+arena:[
+"Machine Learning · Model Evaluation",
+"Machine Learning Model Arena",
+"Currently in development. The project uses a hospital-related dataset to implement and compare 20 machine learning models across supervised and unsupervised approaches.",
+"Python · Supervised Learning · Unsupervised Learning · Accuracy · Precision · F1-score · Confusion Matrix",
+"Status: In development. The profile does not provide final comparison results."
+],
+
+dijkstra:[
+"Data Structures & Algorithms · Graph Theory",
+"Shortest Path Finder Using Dijkstra's Algorithm",
+"A graph-based route-finding application that calculates an efficient path between locations using Dijkstra's shortest-path algorithm.",
+"Dijkstra's Algorithm · Graph Theory · Data Structures · Route Optimization",
+"The implementation language is not confirmed in the source profile."
+],
+
+web:[
+"Full-Stack Web Development",
+"Business Website Portfolio",
+"Approximately 8–10 websites designed, developed, and deployed across bakery, e-commerce, makeup and beauty, business, and service categories.",
+"Cursor · Claude · React.js · HTML · CSS · JavaScript · Node.js",
+"Features across the portfolio include responsive layouts, chatbots, email notifications, WhatsApp messaging, cart functionality, product and order management, API integrations, and deployment. Not every website includes every feature."
+],
+
+n8n:[
+"AI Automation · Workflow Automation",
+"Instagram Automation System Using n8n",
+"An Instagram-related automation workflow built with n8n to automate tasks and connect services through workflow orchestration and API integration.",
+"n8n · Workflow Automation · API Integration · Instagram Automation",
+"The source profile does not specify individual workflow triggers or exact automated actions."
+],
+
+datavaults:[
+"Agentic AI · Healthcare · Multi-Agent Systems",
+"Data Vaults: Agentic AI Medical Report Analysis",
+"Built for Data Vaults at ZAB E-Fest'26 (SZABIST University, June 8–9, 2026). Users submit 1–2 years of their medical reports as a PPT or CSV file. Two AI agents then work on the data. Agent 1 analyzes diseases and symptoms, and predicts possible future diseases and future symptoms. Agent 2 reviews alcohol and drug use and suggests rest and exercise routines.",
+"Agentic AI · Multi-Agent Systems · Medical Data Analysis · Predictive Analysis · CSV & PPT Processing · Health Recommendations",
+"Academic competition project. It is a prototype for health-trend analysis and lifestyle suggestions, not a clinically validated diagnostic tool."
+]
+};
+
+document.querySelectorAll(".project").forEach(card => {
+card.addEventListener("click", () => {
+const d = projectInfo[card.dataset.project];
+if (!d) return;
+
+document.getElementById("modalEyebrow").textContent = d[0];
+document.getElementById("modalTitle").textContent = d[1];
+document.getElementById("modalDesc").textContent = d[2];
+
+const tags = document.getElementById("modalTags");
+tags.innerHTML = "";
+
+d[3].split(" · ").forEach(t => {
+const s = document.createElement("span");
+s.className = "tag";
+s.textContent = t;
+tags.appendChild(s);
+});
+
+document.getElementById("modalExtra").textContent = d[4];
+document.getElementById("modal").classList.add("open");
+document.getElementById("closeModal").focus();
+});
+});
+
+function closeModal() {
+document.getElementById("modal").classList.remove("open");
+}
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+
+document.getElementById("modal").addEventListener("click", e => {
+if(e.target.id === "modal") closeModal();
+});
+
+document.addEventListener("keydown", e => {
+if(e.key === "Escape") closeModal();
+});
+
+const menu = document.getElementById("menu");
+const links = document.getElementById("navlinks");
+
+menu.addEventListener("click", () => {
+const open = links.classList.toggle("open");
+menu.setAttribute("aria-expanded", String(open));
+});
+
+links.querySelectorAll("a").forEach(a => {
+a.addEventListener("click", () => {
+links.classList.remove("open");
+menu.setAttribute("aria-expanded", "false");
+});
+});
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach(e => {
+if(e.isIntersecting) {
+e.target.classList.add("visible");
+observer.unobserve(e.target);
+}
+});
+}, {threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+document.getElementById("contactForm").addEventListener("submit", e => {
+e.preventDefault();
+
+const name = document.getElementById("name").value.trim();
+const email = document.getElementById("email").value.trim();
+const message = document.getElementById("message").value.trim();
+
+const subject = encodeURIComponent("Portfolio inquiry for Usama Shahzad");
+
+const body = encodeURIComponent(
+`Name: ${name}\nEmail: ${email}\n\n${message}`
+);
+
+window.location.href =
+`mailto:cadetusamashahzad?subject=${subject}&body=${body}`;
+});
+</script>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate viewer">
+<div class="lb-box">
+<img id="lbImg" alt="Certificate">
+<div class="lb-bar">
+<span class="lb-title" id="lbTitle"></span>
+<button class="lb-btn" id="lbOpen">Open in new tab ↗</button>
+<button class="lb-btn" id="lbClose">Close ✕</button>
+</div>
+</div>
+</div>
+
+<script>
+const certImages = {
+nasa:"certificates/nasa-space-apps-2026.webp",
+zab:"certificates/zab-efest-data-vaults.webp",
+dc1:"certificates/developing-ai-systems.webp",
+dc2:"certificates/working-openai-api.webp",
+dc3:"certificates/prompt-engineering.webp",
+};
+const certTitles = {
+nasa:"NASA Space Apps Challenge 2026 — Galactic Problem Solver",
+zab:"ZAB E-Fest'26 — Data Vaults",
+dc1:"DataCamp — Developing AI Systems with the OpenAI API",
+dc2:"DataCamp — Working with the OpenAI API",
+dc3:"DataCamp — Understanding Prompt Engineering",
+};
+
+let currentCert = null;
+const lightbox = document.getElementById("lightbox");
+
+function openCert(key){
+currentCert = key;
+document.getElementById("lbImg").src = certImages[key];
+document.getElementById("lbTitle").textContent = certTitles[key];
+lightbox.classList.add("open");
+}
+function closeCert(){ lightbox.classList.remove("open"); }
+
+document.querySelectorAll("[data-cert]").forEach(a => {
+a.addEventListener("click", e => { e.preventDefault(); openCert(a.dataset.cert); });
+});
+document.getElementById("lbClose").addEventListener("click", closeCert);
+lightbox.addEventListener("click", e => { if(e.target === lightbox) closeCert(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeCert(); });
+
+document.getElementById("lbOpen").addEventListener("click", () => {
+window.open(certImages[currentCert], "_blank", "noopener");
+});
+</script>
+
+</body>
+</html>
